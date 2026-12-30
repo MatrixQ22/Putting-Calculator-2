@@ -1,24 +1,29 @@
-# 3-2-1 Putting Calculator
+# 321 PUTT 2.0 — GitHub Pages
 
-A small installable Progressive Web App (PWA) built around your putting model.
+## Deploy
+1. Create a GitHub repository (or make a backup branch of your existing app first).
+2. Upload every file in this folder to the repository root.
+3. Commit to `main`.
+4. Open Settings → Pages → Deploy from a branch → `main` → `/(root)` → Save.
+5. Open the published HTTPS URL in Safari and choose Share → Add to Home Screen.
 
-## Install it on iPhone
-1. Publish the contents of this folder to a static HTTPS host (GitHub Pages is a free option).
-2. Open the published website in Safari on your iPhone.
-3. Tap Share, then **Add to Home Screen**.
-4. Name it **3-2-1 Putt**, then tap Add. It will appear as an app icon and can work offline after its first load.
+## Features
+- Distance in paces or feet; 1 pace = 3 feet.
+- Stimp entry and original personal distance formula.
+- Three-point longitudinal/lateral sensor capture with stability-based auto-save.
+- Manual grade-entry fallback.
+- 76 BPM three-beat tempo protocol.
+- Local history, slope-estimation practice and sensor zero/sign settings.
+- PWA/offline shell.
 
-## Publish with GitHub Pages (free)
-1. Sign in to GitHub and create a new public repository, for example `putting-calculator`.
-2. Upload all five files in this folder (`index.html`, `manifest.webmanifest`, `sw.js`, `icon-192.png`, `icon-512.png`) to the repository root.
-3. In the repository, open Settings → Pages.
-4. Under Build and deployment, choose **Deploy from a branch**, select `main` and `/ (root)`, then Save.
-5. Wait for GitHub Pages to publish. Open the URL it gives you in Safari on your iPhone and follow the install steps above.
+## Important limitations
+- This is the GitHub Pages web/PWA version, not a compiled native iOS app. Native iOS/Core Motion is a later implementation.
+- iOS sensor permission and behavior vary by browser/version. Use Safari over HTTPS and grant motion/orientation permission when prompted.
+- The app cannot know whether the phone is at the ball, midpoint or cup. It prompts you to move between locations.
+- The phone's top edge should point toward the hole at all three points. Validate axis signs on known slopes; invert an axis in Settings if needed.
+- Orientation readings are relative to the saved zero. Set zero on a known level reference and use consistent phone placement. Turf, case/camera bump and placement can introduce error. A flat measurement plate is recommended for repeatable practice testing.
+- Three local readings approximate the path; they are not a full green scan and can miss ridges or slope transitions.
+- The elevation calculation is an experimental uniform-grade rolling approximation. The lateral break estimate preserves the user's personal heuristic. Neither is a validated universal putting formula or guaranteed aim recommendation. Validate against actual putts.
 
-## Formula used
-- Base backswing inches = distance in feet up to 20; beyond 20, add 0.5 inch per additional foot.
-- Adjusted backswing = base − (Stimp − 9).
-- Follow-through = adjusted backswing ÷ 2.
-- Break inches = (distance in feet × 2/3 − 1) × slope multiplier (1, 2, or 3).
-
-The app calculates break as a positive number of inches on the high side. The formula is your personal model, not a universal green-reading law.
+## Original formula preserved
+For D in feet: backswing = D if D <= 20; otherwise 20 + 0.5 × (D - 20). Subtract (Stimp - 9) inches. Follow-through = half the adjusted backswing. At 8 paces (24 ft), Stimp 9: 22 inches back, 11 inches through.
