@@ -1,29 +1,30 @@
 # 321 PUTT 2.0 — GitHub Pages
 
-## Deploy
-1. Create a GitHub repository (or make a backup branch of your existing app first).
-2. Upload every file in this folder to the repository root.
-3. Commit to `main`.
-4. Open Settings → Pages → Deploy from a branch → `main` → `/(root)` → Save.
-5. Open the published HTTPS URL in Safari and choose Share → Add to Home Screen.
+## Publish
+Upload the contents of this folder to the root of your GitHub repository. Keep `index.html`, `styles.css`, `app.js`, `sw.js`, the manifest, and icons together in the repository root. The `legacy-321-putt/` folder is a preserved copy of the original app and is not used by the live root app.
 
-## Features
-- Distance in paces or feet; 1 pace = 3 feet.
-- Stimp entry and original personal distance formula.
-- Three-point longitudinal/lateral sensor capture with stability-based auto-save.
-- Manual grade-entry fallback.
-- 76 BPM three-beat tempo protocol.
-- Local history, slope-estimation practice and sensor zero/sign settings.
-- PWA/offline shell.
+In GitHub, open **Settings → Pages** and select **Deploy from a branch → main → /(root)**.
 
-## Important limitations
-- This is the GitHub Pages web/PWA version, not a compiled native iOS app. Native iOS/Core Motion is a later implementation.
-- iOS sensor permission and behavior vary by browser/version. Use Safari over HTTPS and grant motion/orientation permission when prompted.
-- The app cannot know whether the phone is at the ball, midpoint or cup. It prompts you to move between locations.
-- The phone's top edge should point toward the hole at all three points. Validate axis signs on known slopes; invert an axis in Settings if needed.
-- Orientation readings are relative to the saved zero. Set zero on a known level reference and use consistent phone placement. Turf, case/camera bump and placement can introduce error. A flat measurement plate is recommended for repeatable practice testing.
-- Three local readings approximate the path; they are not a full green scan and can miss ridges or slope transitions.
-- The elevation calculation is an experimental uniform-grade rolling approximation. The lateral break estimate preserves the user's personal heuristic. Neither is a validated universal putting formula or guaranteed aim recommendation. Validate against actual putts.
+## Updated green-read workflow
+1. Enter putt distance and green Stimp.
+2. Tap **Start green read** and allow motion/orientation access if prompted.
+3. The dedicated live-read screen shows the current sensor tilt and a phone placement guide. Keep the phone flat and use the same orientation at all three locations. The phone's **TOP** edge should point toward the hole at the ball, midpoint, and cup.
+4. At each point, wait until the phone is settled, then tap **Read now**. There is no automatic countdown or automatic capture.
+5. Move to the next point only when ready, then tap the continue button. Finish after the third reading.
+6. If sensors are unavailable, use the manual entry option.
 
-## Original formula preserved
-For D in feet: backswing = D if D <= 20; otherwise 20 + 0.5 × (D - 20). Subtract (Stimp - 9) inches. Follow-through = half the adjusted backswing. At 8 paces (24 ft), Stimp 9: 22 inches back, 11 inches through.
+The sensor reads device orientation, not the true shape of the green. Keep the phone's placement and orientation consistent and validate sensor sign/zero settings on a known surface and practice green.
+
+## Three-beat putting metronome
+The metronome runs at the user's saved target of **76 BPM**. It repeats three distinct tones:
+- Beat 1: start the stroke / takeaway
+- Beat 2: reach the backswing apex
+- Beat 3: contact
+
+The beats are approximately 0.79 seconds apart. The visual tempo line is shown with the prescription. Audio starts only after tapping the metronome button because browsers require a user gesture.
+
+## Important model note
+The distance formula and 76 BPM target are the user's personal practice system. Elevation and lateral break outputs remain experimental estimates and should not be treated as a calibrated green-reading instrument. Three phone readings approximate a local profile; they do not map every contour of a putting surface.
+
+## Cache refresh
+The service-worker cache version is incremented with this release. If an older screen remains visible, close the installed web app, open the GitHub Pages URL in Safari, refresh, and if needed remove the old Home Screen shortcut and add it again after the new version loads.
